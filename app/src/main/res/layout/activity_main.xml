@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0D47A1">
+
+    <!-- Quiz Layout -->
+    <LinearLayout
+        android:id="@+id/layout_quiz"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="📝 Symulator Egzaminu"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:id="@+id/tv_progress"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Pytanie 1/10"
+                android:textColor="#90CAF9"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tv_score"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Wynik: 0/0"
+                android:textColor="#90CAF9"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/progress_bar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="8dp"
+            android:layout_marginBottom="16dp"
+            android:max="100"
+            android:progress="0"
+            android:progressTint="#42A5F5" />
+
+        <!-- Pytanie -->
+        <androidx.cardview.widget.CardView
+            xmlns:app="http://schemas.android.com/apk/res-auto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="6dp"
+            app:cardBackgroundColor="#1565C0">
+
+            <TextView
+                android:id="@+id/tv_question"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="20dp"
+                android:text="Pytanie..."
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:lineSpacingMultiplier="1.3" />
+        </androidx.cardview.widget.CardView>
+
+        <!-- Odpowiedzi -->
+        <Button
+            android:id="@+id/btn_a"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="A)"
+            android:textAlignment="textStart"
+            android:padding="16dp"
+            android:textSize="15sp"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="8dp"
+            android:backgroundTint="#1565C0" />
+
+        <Button
+            android:id="@+id/btn_b"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="B)"
+            android:textAlignment="textStart"
+            android:padding="16dp"
+            android:textSize="15sp"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="8dp"
+            android:backgroundTint="#1565C0" />
+
+        <Button
+            android:id="@+id/btn_c"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="C)"
+            android:textAlignment="textStart"
+            android:padding="16dp"
+            android:textSize="15sp"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="8dp"
+            android:backgroundTint="#1565C0" />
+
+        <Button
+            android:id="@+id/btn_d"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="D)"
+            android:textAlignment="textStart"
+            android:padding="16dp"
+            android:textSize="15sp"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="12dp"
+            android:backgroundTint="#1565C0" />
+
+        <TextView
+            android:id="@+id/tv_feedback"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="12dp"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/btn_next"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Następne →"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:backgroundTint="#42A5F5"
+            android:textColor="#FFFFFF"
+            android:padding="14dp" />
+
+    </LinearLayout>
+
+    <!-- Result Layout (hidden initially) -->
+    <LinearLayout
+        android:id="@+id/layout_result"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:gravity="center"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🏁 Wyniki Egzaminu"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="32dp" />
+
+        <TextView
+            android:id="@+id/tv_final_score"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="8/10"
+            android:textSize="72sp"
+            android:textStyle="bold"
+            android:textColor="#42A5F5"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:id="@+id/tv_final_percent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="80%"
+            android:textSize="32sp"
+            android:textColor="#90CAF9"
+            android:layout_marginBottom="24dp" />
+
+        <TextView
+            android:id="@+id/tv_final_message"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Świetnie!"
+            android:textSize="20sp"
+            android:textColor="#FFFFFF"
+            android:gravity="center"
+            android:layout_marginBottom="32dp" />
+
+        <Button
+            android:id="@+id/btn_restart"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🔄 Spróbuj ponownie"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:backgroundTint="#42A5F5"
+            android:padding="14dp" />
+    </LinearLayout>
+
+</ScrollView>
